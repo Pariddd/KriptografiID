@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cipher Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="crypto.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body
+    class="text-gray-100 min-h-screen flex flex-col items-center justify-center p-4"
+  >
+    <div class="w-full max-w-2xl">
+      <div class="mb-6 text-center">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg font-medium transition"
+        >
+          <i class="fas fa-arrow-left"></i>
+          <span>Kembali ke Home</span>
+        </a>
+      </div>
+      <div
+        class="card-bg rounded-xl shadow-2xl overflow-hidden border border-gray-700"
+      >
+        <div class="p-6 md:p-8">
+          <h1
+            id="cipher-title"
+            class="text-2xl md:text-3xl font-bold text-center text-white mb-2"
+          >
+            CAESAR CIPHER
+          </h1>
+          <p class="text-sm text-gray-400 text-center mb-6">
+            Kriptografi dan Steganografi — Farid Kurniawan (230170069)
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 mb-6">
+            <button
+              type="button"
+              class="btn-primary px-4 py-2 rounded-lg font-semibold text-sm"
+              onclick="setCipherMode('caesar')"
+            >
+              🔠 Caesar
+            </button>
+            <button
+              type="button"
+              class="btn-primary px-4 py-2 rounded-lg font-semibold text-sm"
+              onclick="setCipherMode('vigenere')"
+            >
+              🔠 Vigenère
+            </button>
+            <button
+              type="button"
+              class="btn-primary px-4 py-2 rounded-lg font-semibold text-sm"
+              onclick="setCipherMode('hill')"
+            >
+              🔢 Hill
+            </button>
+          </div>
+
+          <form class="space-y-5">
+            <div>
+              <label
+                for="inputText"
+                class="block text-sm font-medium mb-2 text-gray-300"
+              >
+                Plaintext / Ciphertext
+              </label>
+              <textarea
+                id="inputText"
+                placeholder="Masukkan teks yang ingin di-encrypt atau di-decrypt"
+                rows="4"
+                class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none text-gray-100"
+              ></textarea>
+            </div>
+            <div id="keyContainer" class="block">
+              <label
+                for="key"
+                class="block text-sm font-medium mb-2 text-gray-300"
+                >Key (0–94):</label
+              >
+              <input
+                type="number"
+                placeholder="Masukkan angka 0–94"
+                id="key"
+                class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-100"
+                min="0"
+                max="94"
+              />
+              <p class="text-xs text-gray-500 mt-1">
+                *Key untuk Caesar Cipher (0–94)
+              </p>
+            </div>
+
+            <div id="vigenereOptions" class="hidden mt-4">
+              <div class="flex justify-center gap-3 mb-3">
+                <button
+                  id="modeHuruf"
+                  type="button"
+                  onclick="setVigenereMode('Huruf')"
+                  class="btn-secondary px-4 py-2 rounded-lg font-medium text-sm"
+                >
+                  🔠 Huruf
+                </button>
+                <button
+                  id="modeAngka"
+                  type="button"
+                  onclick="setVigenereMode('Angka')"
+                  class="btn-secondary px-4 py-2 rounded-lg font-medium text-sm"
+                >
+                  🔢 Angka
+                </button>
+              </div>
+              <p
+                id="vigenereModeNote"
+                class="text-xs text-gray-500 text-center"
+              >
+                Mode: Huruf
+              </p>
+              <div id="keyContainer" class="block">
+                <label
+                  for="key"
+                  class="block text-sm font-medium mb-2 text-gray-300"
+                >
+                  Key:
+                </label>
+                <input
+                  type="text"
+                  id="key-vi"
+                  class="w-full p-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-100"
+                  placeholder="Masukkan kunci (misal: KEY atau 3,14,7)"
+                />
+                <p id="keyHelperText" class="text-xs text-gray-500 mt-1">
+                  *Kunci untuk Vigenère Cipher: huruf (A–Z) atau deret angka
+                  dipisah koma
+                </p>
+              </div>
+            </div>
+
+            <div id="hillKeyContainer" class="hidden mt-4">
+              <label class="block text-sm font-medium mb-3 text-gray-300"
+                >Kunci Matriks Hill (2×2)</label
+              >
+              <div class="grid grid-cols-2 gap-3">
+                <input
+                  type="number"
+                  id="hill-key-00"
+                  placeholder="a"
+                  class="p-3 bg-gray-800 border border-gray-700 rounded-lg text-center text-gray-100"
+                />
+                <input
+                  type="number"
+                  id="hill-key-01"
+                  placeholder="b"
+                  class="p-3 bg-gray-800 border border-gray-700 rounded-lg text-center text-gray-100"
+                />
+                <input
+                  type="number"
+                  id="hill-key-10"
+                  placeholder="c"
+                  class="p-3 bg-gray-800 border border-gray-700 rounded-lg text-center text-gray-100"
+                />
+                <input
+                  type="number"
+                  id="hill-key-11"
+                  placeholder="d"
+                  class="p-3 bg-gray-800 border border-gray-700 rounded-lg text-center text-gray-100"
+                />
+              </div>
+              <p class="text-xs text-gray-500 mt-2 text-center">
+                Isi elemen matriks dengan angka bulat. Pastikan determinannya
+                tidak habis dibagi 5 atau 19, agar kunci valid untuk
+                enkripsi/dekripsi ASCII printable (32–126).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 justify-center pt-2">
+              <button
+                type="button"
+                onclick="encrypt()"
+                class="btn-primary px-5 py-2.5 rounded-lg font-semibold"
+              >
+                Encrypt
+              </button>
+              <button
+                type="button"
+                onclick="clearText()"
+                class="px-5 py-2.5 bg-red-600 hover:bg-red-700 rounded-lg font-semibold transition"
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                onclick="decrypt()"
+                class="btn-primary px-5 py-2.5 rounded-lg font-semibold"
+              >
+                Decrypt
+              </button>
+            </div>
+
+            <div class="mt-4">
+              <label
+                for="result"
+                class="block text-sm font-medium mb-2 text-gray-300"
+                >Result:</label
+              >
+              <div class="flex">
+                <textarea
+                  id="result"
+                  placeholder="Hasil proses akan muncul di sini"
+                  rows="4"
+                  class="w-full p-4 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none resize-none text-gray-100"
+                  readonly
+                ></textarea>
+                <button
+                  type="button"
+                  onclick="copyResult()"
+                  class="px-4 bg-gray-800 hover:bg-gray-700 border border-l-0 border-gray-700 rounded-r-lg flex items-center justify-center text-gray-300 hover:text-white transition"
+                  title="Salin ke clipboard"
+                >
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+              <p
+                id="copy-success"
+                class="text-xs text-green-400 mt-2 opacity-0 transition-opacity"
+              >
+                ✔️ Tersalin ke clipboard!
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

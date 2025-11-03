@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kriptografi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="text-gray-100">
+    <header class="py-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <div
+            class="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center"
+          >
+            <i class="fas fa-lock text-white text-xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold">
+            Kriptografi<span class="text-indigo-400">ID</span>
+          </h1>
+        </div>
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="index.html"
+            class="font-medium hover:text-indigo-300 transition"
+            >Home</a
+          >
+          <a
+            href="#cryptography"
+            class="font-medium hover:text-indigo-300 transition"
+            >Tentang</a
+          >
+          <a
+            href="#tools-cryptography"
+            class="font-medium hover:text-indigo-300 transition"
+            >Tools Cryptography</a
+          >
+          <a
+            href="https://github.com/Pariddd/"
+            class="font-medium hover:text-indigo-300 transition"
+            >Github</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+          Selamat Datang di Dunia
+          <span class="text-indigo-400">Kriptografi</span>
+        </h1>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+          Selami rahasia yang tersembunyi di balik sandi kuno dan kode modern
+          tempat pesan lenyap dalam bayangan, dan hanya yang layak yang mampu
+          membaca kebenaran.
+        </p>
+        <a
+          href="cipher-tools.html"
+          class="btn-gradient text-white font-bold py-3 px-8 rounded-lg inline-block shadow-lg"
+        >
+          Mulai Eksplorasi
+        </a>
+      </div>
+    </section>
+
+    <section id="cryptography" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 header-underline">
+          Apa itu Kriptografi?
+        </h2>
+        <div
+          class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 md:p-8 border border-gray-700"
+        >
+          <p class="text-lg text-gray-200 mb-4">
+            Kriptografi adalah ilmu dan seni untuk menyembunyikan makna pesan
+            dengan cara mengubahnya menjadi bentuk yang tidak dapat dimengerti
+            tanpa pengetahuan khusus.
+          </p>
+          <p class="text-lg text-gray-200 mb-4">
+            Sejak zaman kuno, manusia telah menggunakan berbagai metode untuk
+            melindungi informasi penting. Dari sandi Caesar yang digunakan oleh
+            Julius Caesar hingga algoritma AES modern, kriptografi terus
+            berkembang untuk menjaga kerahasiaan data.
+          </p>
+          <p class="text-lg text-gray-200">
+            Di era digital saat ini, kriptografi menjadi tulang punggung
+            keamanan internet, melindungi transaksi perbankan, komunikasi
+            pribadi, dan data sensitif dari ancaman keamanan siber.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-16 header-underline">
+          Metode Kriptografi Klasik
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700"
+          >
+            <div class="flex justify-center mb-6">
+              <div
+                class="w-16 h-16 rounded-full icon-bg flex items-center justify-center"
+              >
+                <i class="fas fa-exchange-alt text-white text-xl"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">Caesar Cipher</h3>
+            <p class="text-gray-300 mb-6">
+              Metode kriptografi paling sederhana yang menggeser setiap huruf
+              dalam alfabet sebanyak nilai kunci tertentu. Misalnya, dengan
+              kunci 3, huruf 'A' menjadi 'D', 'B' menjadi 'E', dan seterusnya.
+            </p>
+            <div class="bg-gray-900/50 p-4 rounded-lg">
+              <p class="text-sm text-indigo-300 font-mono">
+                Contoh: HELLO → KHOOR (dengan kunci 3)
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700"
+          >
+            <div class="flex justify-center mb-6">
+              <div
+                class="w-16 h-16 rounded-full icon-bg flex items-center justify-center"
+              >
+                <i class="fas fa-key text-white text-xl"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">Vigenere Cipher</h3>
+            <p class="text-gray-300 mb-6">
+              Metode kriptografi polialfabetik yang menggunakan kunci berupa
+              kata/frasa untuk mengenkripsi pesan. Setiap huruf dalam pesan
+              dienkripsi menggunakan huruf kunci yang sesuai, menghasilkan
+              keamanan yang lebih baik daripada Caesar Cipher.
+            </p>
+            <div class="bg-gray-900/50 p-4 rounded-lg">
+              <p class="text-sm text-indigo-300 font-mono">
+                Contoh: HELLO + KEY → RIJVS
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700"
+          >
+            <div class="flex justify-center mb-6">
+              <div
+                class="w-16 h-16 rounded-full icon-bg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-arrow-down-up-lock"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-4">Hill Cipher</h3>
+            <p class="text-gray-300 mb-6">
+              Metode kriptografi yang menggunakan aljabar linear, khususnya
+              matriks, untuk mengenkripsi pesan. Hill Cipher mengelompokkan
+              huruf menjadi blok dan mengalikannya dengan matriks kunci,
+              menghasilkan keamanan yang lebih kompleks.
+            </p>
+            <div class="bg-gray-900/50 p-4 rounded-lg">
+              <p class="text-sm text-indigo-300 font-mono">
+                Contoh: [H E] × Matriks Kunci → [Ciphertext]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 header-underline">
+          Visualisasi Metode Kriptografi
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Caesar Cipher -->
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700"
+          >
+            <div class="h-48 w-full">
+              <img
+                src="img/ceasar.png"
+                alt="Caesar Cipher"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-xl font-bold text-indigo-300">Caesar Cipher</h3>
+            </div>
+          </div>
+
+          <!-- Vigenère Cipher -->
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700"
+          >
+            <div class="h-48 w-full">
+              <img
+                src="img/vigenere.png"
+                alt="Vigenère Cipher"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-xl font-bold text-indigo-300">Vigenère Cipher</h3>
+            </div>
+          </div>
+
+          <!-- Hill Cipher -->
+          <div
+            class="card-hover bg-gray-800/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-700"
+          >
+            <div class="h-48 w-full">
+              <img
+                src="img/hill.png"
+                alt="Hill Cipher"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5 text-center">
+              <h3 class="text-xl font-bold text-indigo-300">Hill Cipher</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools-cryptography" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <div
+          class="bg-gradient-to-r from-indigo-900/50 to-purple-900/50 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-indigo-700/50"
+        >
+          <h2 class="text-3xl font-bold mb-6">Siap Mencoba Kriptografi?</h2>
+          <p class="text-xl text-gray-300 mb-8">
+            Gunakan alat kami untuk mengenkripsi dan mendekripsi pesan dengan
+            berbagai metode kriptografi klasik
+          </p>
+          <a
+            href="cipher-tools.html"
+            class="btn-gradient text-white font-bold py-4 px-10 rounded-lg inline-block text-lg shadow-lg"
+          >
+            Buka Alat Kriptografi
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+      <div class="max-w-7xl mx-auto text-center">
+        <p class="text-gray-500">
+          © 2023 KriptografiID - Farid Kurniawan (230170069)
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
